@@ -13,7 +13,7 @@ Double-click `index.html`. Everything works except offline/install, which need a
    - **Android (Chrome):** menu ⋮ → *Install app* (or *Add to Home screen*).
 2. It opens full-screen from its icon and works offline after the first visit.
 
-When you change any file, bump `CACHE` in `sw.js` (e.g. `echo-v5`) so phones fetch the new version.
+When you change any file, bump `CACHE` in `sw.js` (e.g. `echo-v6`) so phones fetch the new version.
 
 ## Files
 - `index.html` – the whole game (HTML, CSS, JS)

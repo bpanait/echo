@@ -25,9 +25,11 @@
   --font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;overscroll-behavior:none}
+/* The page never scrolls: it is pinned to the screen and clips anything (like the glows) past the edges. */
+html{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
-  margin:0;color:var(--ink);font:16px/1.5 var(--font);overflow:hidden;
+  position:fixed;inset:0;margin:0;overflow:hidden;overflow:clip;overscroll-behavior:none;
+  color:var(--ink);font:16px/1.5 var(--font);
   background:radial-gradient(120% 75% at 50% 48%,#1f1d26 0%,#17161c 45%,var(--bg) 75%) var(--bg);
   -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
   -webkit-touch-callout:none;touch-action:manipulation;
@@ -36,7 +38,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #ffffffa0;outline-offset:3px}
 
 .app{
-  height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;
+  height:100%;touch-action:none;max-width:640px;margin:0 auto;display:flex;flex-direction:column;
   padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
 }
 header{display:flex;align-items:center;justify-content:space-between;min-height:48px}
@@ -105,7 +107,7 @@ kbd{font:inherit;padding:0 5px;border:1px solid #ffffff26;border-radius:5px}
 .icon-btn:disabled{opacity:.3;cursor:default;background:transparent}
 
 /* run history sheet */
-.sheet{position:fixed;inset:0;z-index:10;display:grid;align-items:end;justify-items:center}
+.sheet{position:fixed;inset:0;z-index:10;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);align-items:end;justify-items:center;touch-action:none}
 .sheet[hidden]{display:none}
 .scrim{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .28s}
 .panel{
@@ -123,7 +125,7 @@ h2{margin:0;font-size:22px;font-weight:600}
 .sum div{display:flex;flex-direction:column;align-items:center;text-align:center}
 .sum b{font-size:30px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
 .sum span{font-size:13px;color:var(--mute)}
-.runs{list-style:none;margin:0;padding:2px 0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+.runs{list-style:none;margin:0;padding:2px 0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;flex:1 1 auto;min-height:0}
 .runs li{border-bottom:1px solid #ffffff0b;content-visibility:auto;contain-intrinsic-size:auto 62px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,30%) 2.2em 18px;align-items:center;gap:12px;padding:11px 4px}
 summary.row{list-style:none;cursor:pointer;border-radius:12px;transition:background .2s}
