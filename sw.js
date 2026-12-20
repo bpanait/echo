@@ -1,6 +1,6 @@
 // Echo service worker: caches the app so it opens instantly and works offline.
 // Bump CACHE when you change any file so phones pick up the new version.
-const CACHE = 'echo-v2';
+const CACHE = 'echo-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
