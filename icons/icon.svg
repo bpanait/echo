@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#22202a"/><stop offset="1" stop-color="#141318"/></radialGradient>
+  <linearGradient id="house" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a31"/><stop offset="1" stop-color="#17161b"/></linearGradient>
+  <radialGradient id="sheen" gradientUnits="userSpaceOnUse" cx="-40" cy="-78" r="178"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="-50" y1="-90" x2="50" y2="95"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+  <radialGradient id="hub" gradientUnits="userSpaceOnUse" cx="-7" cy="-9" r="27"><stop offset="0" stop-color="#2e2c35"/><stop offset="1" stop-color="#17161b"/></radialGradient>
+  <radialGradient id="l0" gradientUnits="userSpaceOnUse" cx="-44" cy="-44" r="74"><stop offset="0" stop-color="#d4fff5"/><stop offset=".6" stop-color="#4fd8bf"/></radialGradient><radialGradient id="l1" gradientUnits="userSpaceOnUse" cx="44" cy="-44" r="74"><stop offset="0" stop-color="#ffe1d8"/><stop offset=".6" stop-color="#ff7f68"/></radialGradient><radialGradient id="l2" gradientUnits="userSpaceOnUse" cx="44" cy="44" r="74"><stop offset="0" stop-color="#e7ebff"/><stop offset=".6" stop-color="#8196ff"/></radialGradient><radialGradient id="l3" gradientUnits="userSpaceOnUse" cx="-44" cy="44" r="74"><stop offset="0" stop-color="#fff3d2"/><stop offset=".6" stop-color="#ffc455"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g transform="translate(256 256) scale(2.05)">
+  <circle r="99" fill="url(#house)"/>
+  <circle r="26.6" fill="#111014"/>
+  <g>
+    <path d="M-32.53 -3.50L-87.87 -3.50A7 7 0 0 1 -94.83 -11.33A95.5 95.5 0 0 1 -11.33 -94.83A7 7 0 0 1 -3.50 -87.87L-3.50 -32.53A4.5 4.5 0 0 1 -6.93 -28.16A29 29 0 0 0 -28.16 -6.93A4.5 4.5 0 0 1 -32.53 -3.50Z" fill="url(#l0)"/>
+    <path d="M-32.53 -3.50L-87.87 -3.50A7 7 0 0 1 -94.83 -11.33A95.5 95.5 0 0 1 -11.33 -94.83A7 7 0 0 1 -3.50 -87.87L-3.50 -32.53A4.5 4.5 0 0 1 -6.93 -28.16A29 29 0 0 0 -28.16 -6.93A4.5 4.5 0 0 1 -32.53 -3.50Z" fill="url(#sheen)"/>
+    <path d="M-32.53 -3.50L-87.87 -3.50A7 7 0 0 1 -94.83 -11.33A95.5 95.5 0 0 1 -11.33 -94.83A7 7 0 0 1 -3.50 -87.87L-3.50 -32.53A4.5 4.5 0 0 1 -6.93 -28.16A29 29 0 0 0 -28.16 -6.93A4.5 4.5 0 0 1 -32.53 -3.50Z" fill="url(#shade)"/></g><g>
+    <path d="M32.53 -3.50L87.87 -3.50A7 7 0 0 0 94.83 -11.33A95.5 95.5 0 0 0 11.33 -94.83A7 7 0 0 0 3.50 -87.87L3.50 -32.53A4.5 4.5 0 0 0 6.93 -28.16A29 29 0 0 1 28.16 -6.93A4.5 4.5 0 0 0 32.53 -3.50Z" fill="url(#l1)"/>
+    <path d="M32.53 -3.50L87.87 -3.50A7 7 0 0 0 94.83 -11.33A95.5 95.5 0 0 0 11.33 -94.83A7 7 0 0 0 3.50 -87.87L3.50 -32.53A4.5 4.5 0 0 0 6.93 -28.16A29 29 0 0 1 28.16 -6.93A4.5 4.5 0 0 0 32.53 -3.50Z" fill="url(#sheen)"/>
+    <path d="M32.53 -3.50L87.87 -3.50A7 7 0 0 0 94.83 -11.33A95.5 95.5 0 0 0 11.33 -94.83A7 7 0 0 0 3.50 -87.87L3.50 -32.53A4.5 4.5 0 0 0 6.93 -28.16A29 29 0 0 1 28.16 -6.93A4.5 4.5 0 0 0 32.53 -3.50Z" fill="url(#shade)"/></g><g>
+    <path d="M32.53 3.50L87.87 3.50A7 7 0 0 1 94.83 11.33A95.5 95.5 0 0 1 11.33 94.83A7 7 0 0 1 3.50 87.87L3.50 32.53A4.5 4.5 0 0 1 6.93 28.16A29 29 0 0 0 28.16 6.93A4.5 4.5 0 0 1 32.53 3.50Z" fill="url(#l2)"/>
+    <path d="M32.53 3.50L87.87 3.50A7 7 0 0 1 94.83 11.33A95.5 95.5 0 0 1 11.33 94.83A7 7 0 0 1 3.50 87.87L3.50 32.53A4.5 4.5 0 0 1 6.93 28.16A29 29 0 0 0 28.16 6.93A4.5 4.5 0 0 1 32.53 3.50Z" fill="url(#sheen)"/>
+    <path d="M32.53 3.50L87.87 3.50A7 7 0 0 1 94.83 11.33A95.5 95.5 0 0 1 11.33 94.83A7 7 0 0 1 3.50 87.87L3.50 32.53A4.5 4.5 0 0 1 6.93 28.16A29 29 0 0 0 28.16 6.93A4.5 4.5 0 0 1 32.53 3.50Z" fill="url(#shade)"/></g><g>
+    <path d="M-32.53 3.50L-87.87 3.50A7 7 0 0 0 -94.83 11.33A95.5 95.5 0 0 0 -11.33 94.83A7 7 0 0 0 -3.50 87.87L-3.50 32.53A4.5 4.5 0 0 0 -6.93 28.16A29 29 0 0 1 -28.16 6.93A4.5 4.5 0 0 0 -32.53 3.50Z" fill="url(#l3)"/>
+    <path d="M-32.53 3.50L-87.87 3.50A7 7 0 0 0 -94.83 11.33A95.5 95.5 0 0 0 -11.33 94.83A7 7 0 0 0 -3.50 87.87L-3.50 32.53A4.5 4.5 0 0 0 -6.93 28.16A29 29 0 0 1 -28.16 6.93A4.5 4.5 0 0 0 -32.53 3.50Z" fill="url(#sheen)"/>
+    <path d="M-32.53 3.50L-87.87 3.50A7 7 0 0 0 -94.83 11.33A95.5 95.5 0 0 0 -11.33 94.83A7 7 0 0 0 -3.50 87.87L-3.50 32.53A4.5 4.5 0 0 0 -6.93 28.16A29 29 0 0 1 -28.16 6.93A4.5 4.5 0 0 0 -32.53 3.50Z" fill="url(#shade)"/></g>
+  <circle r="21" fill="url(#hub)"/>
+</g>
+</svg>
