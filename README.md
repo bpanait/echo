@@ -13,7 +13,7 @@ Double-click `index.html`. Everything works except offline/install, which need a
    - **Android (Chrome):** menu ⋮ → *Install app* (or *Add to Home screen*).
 2. It opens full-screen from its icon and works offline after the first visit.
 
-When you change any file, bump `CACHE` in `sw.js` (e.g. `echo-v4`) so phones fetch the new version.
+When you change any file, bump `CACHE` in `sw.js` (e.g. `echo-v5`) so phones fetch the new version.
 
 ## Files
 - `index.html` – the whole game (HTML, CSS, JS)
@@ -23,5 +23,5 @@ When you change any file, bump `CACHE` in `sw.js` (e.g. `echo-v4`) so phones fet
 
 ## Controls
 Tap the quarters. On a keyboard: `Q` `W` `A` `S`, and `Space` to start.
-Tap the clock icon to see every run with its start time, length and duration.
+Tap the clock icon to see every run with its start time, length and duration; tap a run to see its sequence and where it was missed.
 Your runs and top run are stored on the device. On iPhone the ring/silent switch mutes the sound.
