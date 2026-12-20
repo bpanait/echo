@@ -266,6 +266,16 @@ const Sound = (() => {
   let ctx = null, master = null, wet = null, primed = false;
   let on = store.get('echo.sound', true);
 
+  const LEVEL = 0.95;
+  function softLimit() {
+    const n = 4096, c = new Float32Array(n), k = 0.5, room = 0.42;   // linear to 0.5, never above 0.92
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * 4 - 2, a = Math.abs(x);
+      c[i] = Math.sign(x) * (a <= k ? a : k + room * Math.tanh((a - k) / room));
+    }
+    return c;
+  }
+
   function impulse(sec, decay) {
     const rate = ctx.sampleRate, n = Math.floor(rate * sec), pre = Math.floor(rate * 0.012);
     const buf = ctx.createBuffer(2, n, rate);
@@ -282,11 +292,13 @@ const Sound = (() => {
   function init() {
     if (ctx || !AC) return ctx;
     try { ctx = new AC({ latencyHint: 'interactive' }); } catch { try { ctx = new AC(); } catch { return null; } }
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -16; comp.knee.value = 10; comp.ratio.value = 3.5;
-    comp.attack.value = 0.002; comp.release.value = 0.2;
-    master = ctx.createGain(); master.gain.value = on ? 1.1 : 0;
-    master.connect(comp); comp.connect(ctx.destination);
+    /* Output: master level -> high-pass (phone speakers can't play deep bass, it only makes them distort)
+       -> a soft safety limiter that is perfectly clean below half scale and only rounds off rare peaks. */
+    master = ctx.createGain(); master.gain.value = on ? LEVEL : 0;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 170; hp.Q.value = 0.6;
+    const pre = ctx.createGain(); pre.gain.value = 0.5;     // the curve spans -2..2
+    const limit = ctx.createWaveShaper(); limit.curve = softLimit(); limit.oversample = '4x';
+    master.connect(hp); hp.connect(pre); pre.connect(limit); limit.connect(ctx.destination);
     const verb = ctx.createConvolver(); verb.buffer = impulse(2.6, 3);
     const dark = ctx.createBiquadFilter(); dark.type = 'lowpass'; dark.frequency.value = 3800;
     wet = ctx.createGain(); wet.gain.value = 0.28;
@@ -320,7 +332,7 @@ const Sound = (() => {
     const body = ctx.createGain();
     body.gain.setValueAtTime(0, t0);
     body.gain.linearRampToValueAtTime(amp, t0 + 0.01);
-    body.gain.setTargetAtTime(amp * 0.42, t0 + 0.012, 0.22);
+    body.gain.setTargetAtTime(amp * 0.3, t0 + 0.012, 0.2);
     body.connect(out);
     const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
     const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 1.003;
@@ -334,7 +346,7 @@ const Sound = (() => {
     tine.connect(out);
     const o3 = ctx.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 2;
     const o4 = ctx.createOscillator(); o4.type = 'sine'; o4.frequency.value = freq * 4.02;
-    const g4 = ctx.createGain(); g4.gain.value = 0.25;
+    const g4 = ctx.createGain(); g4.gain.value = 0.25 * Math.sqrt(392 / freq);
     o3.connect(tine); o4.connect(g4); g4.connect(tine);
 
     const oscs = [o1, o2, o3, o4];
@@ -360,10 +372,10 @@ const Sound = (() => {
     out.gain.linearRampToValueAtTime(0.24, t + 0.03);
     out.gain.setTargetAtTime(0, t + 0.34, 0.13);
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(1500, t); lp.frequency.exponentialRampToValueAtTime(320, t + 0.6);
+    lp.frequency.setValueAtTime(1800, t); lp.frequency.exponentialRampToValueAtTime(500, t + 0.6);
     const send = ctx.createGain(); send.gain.value = 0.5;
     out.connect(lp); lp.connect(master); lp.connect(send); send.connect(wet);
-    [[261.63, 'triangle', 0.8], [196, 'sine', 0.55]].forEach(([f, type, g]) => {
+    [[523.25, 'triangle', 0.7], [392, 'sine', 0.55]].forEach(([f, type, g]) => {
       const o = ctx.createOscillator(); o.type = type;
       o.frequency.setValueAtTime(f, t);
       o.frequency.exponentialRampToValueAtTime(f / 2, t + 0.55);
@@ -376,7 +388,7 @@ const Sound = (() => {
 
   function setOn(v) {
     on = v; store.set('echo.sound', v);
-    if (master) master.gain.setTargetAtTime(v ? 1.1 : 0, ctx.currentTime, 0.02);
+    if (master) master.gain.setTargetAtTime(v ? LEVEL : 0, ctx.currentTime, 0.02);
   }
   return { unlock, resume, voice, miss, fanfare, setOn, get on() { return on; } };
 })();
